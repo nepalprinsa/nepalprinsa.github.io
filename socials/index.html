@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- data-draft shows labeled placeholders. Remove it before launch and unfilled sections disappear. -->
+<html lang="en" data-theme="socials" data-draft>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Socials · PRINSA in between</title>
+  <meta name="description" content="In between little moments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="../brand/prinsa-monogram.png">
+  <link rel="stylesheet" href="../tokens/theme.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/socials.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast pib-page">
+    <div class="mast__top">
+      <a class="mast__logo" href="../index.html" aria-label="PRINSA in between, home"><img src="../brand/prinsa-lockup.png" alt="" width="1065" height="222"></a>
+      <button class="pib-btn pib-btn--outline mast__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+    <nav class="mast__nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../work/index.html">Work</a></li>
+        <li><a href="../studio/index.html">Studio</a></li>
+        <li><a href="../socials/index.html" aria-current="page">Socials</a></li>
+        <li><a href="../about/index.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hold" data-hold aria-label="Moments, on a phone">
+      <h1 class="hold__title"><span>In <span>between</span></span> <span>little <span>moments.</span></span></h1>
+
+      <div class="phone" data-phone data-now="lock">
+        <div class="phone__glass">
+          <!-- Every screen is filled by socials.js from content.json. -->
+          <div class="screen screen--home" data-screen="home" tabindex="-1" inert><h2 class="screen__title">Pick a moment.</h2><ul class="apps" data-apps></ul></div>
+
+          <div class="screen screen--feed" data-screen="feed" inert>
+            <p class="screen__bar"><span data-feed-name></span><span role="status" data-where></span></p>
+            <div class="feed" data-feed tabindex="0" role="region" aria-label="Moments"></div>
+          </div>
+
+          <div class="screen screen--find" data-screen="find" tabindex="-1" inert><h2 class="screen__title">Find me.</h2><ul class="people" data-people></ul></div>
+
+          <div class="phone__keys" data-keys inert>
+            <button type="button" data-prev>Previous</button>
+            <button type="button" data-home>Home</button>
+            <button type="button" data-next>Next</button>
+          </div>
+
+          <div class="screen screen--lock" data-screen="lock">
+            <svg class="lock__sky" viewBox="0 0 200 410" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="142" cy="226" r="54"/><path d="M0 300C40 268 84 270 118 288S180 300 200 282V410H0Z"/><path d="M0 346C50 316 100 336 200 320V410H0Z"/></svg>
+            <div class="lock__when" aria-hidden="true"><p data-date></p><p class="lock__time" data-time></p></div>
+            <ul class="notes" data-notes></ul>
+            <button class="lock__open" type="button" data-unlock>Swipe up to open</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="pib-page foot">
+    <p class="foot__pillars pib-eyebrow"><span>Data · Design · Art · Life</span></p>
+    <div class="foot__base">
+      <a href="../index.html" aria-label="PRINSA in between, home"><img src="../brand/prinsa-lockup.png" alt="" width="1065" height="222"></a>
+      <ul class="pib-footer__links" data-profiles></ul>
+      <p class="pib-caption">© 2026 PRINSA in between</p>
+    </div>
+  </footer>
+  <script src="../js/site.js" data-root="../"></script>
+  <script src="../js/socials.js"></script>
+</body>
+</html>

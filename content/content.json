@@ -1,0 +1,38 @@
+{
+  "name": "Prinsa Nepal",
+  "brand": "PRINSA in between",
+  "tagline": "Logic, design and everything in between.",
+  "intro": "I work with data, think in design, and find joy in creating things. This is a little corner of the internet where all those worlds coexist.",
+  "home": {
+    "portrait": null,
+    "moon": null
+  },
+  "work": {
+    "intro": null,
+    "skills": {
+      "Data & Technology": [],
+      "UI/UX": []
+    },
+    "experience": []
+  },
+  "about": {
+    "bio": null,
+    "interests": []
+  },
+  "profiles": [],
+  "projects": [],
+  "collections": [],
+  "articles": [],
+  "books": [],
+  "music": [],
+  "socialPosts": [],
+  "timeline": [],
+  "currently": {
+    "reading": null,
+    "listening": null,
+    "learning": null,
+    "creating": null
+  },
+  "resumeUrl": null,
+  "contactEmail": null
+}

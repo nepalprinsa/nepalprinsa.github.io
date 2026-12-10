@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- data-draft shows labeled placeholders. Remove it before launch and unfilled sections disappear. -->
+<html lang="en" data-theme="about" data-draft>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · PRINSA in between</title>
+  <meta name="description" content="In between being and becoming.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="../brand/prinsa-monogram.png">
+  <link rel="stylesheet" href="../tokens/theme.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/about.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast pib-page">
+    <div class="mast__top">
+      <a class="mast__logo" href="../index.html" aria-label="PRINSA in between, home"><img src="../brand/prinsa-lockup.png" alt="" width="1065" height="222"></a>
+      <button class="pib-btn pib-btn--outline mast__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+    <nav class="mast__nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../work/index.html">Work</a></li>
+        <li><a href="../studio/index.html">Studio</a></li>
+        <li><a href="../socials/index.html">Socials</a></li>
+        <li><a href="../about/index.html" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="talk" data-talk>
+      <div class="talk__face" data-face><div class="slats" data-slats role="img" aria-label="Portrait of Prinsa"></div><p class="slats__note" data-sample>Your photo here</p></div>
+
+      <div class="talk__words">
+        <header class="talk__hello" data-turn="hello">
+          <h1 class="talk__title"><span>In between</span> <span>being and becoming.</span></h1>
+          <p class="talk__hi">Hi, I’m Prinsa.</p>
+        </header>
+
+        <!-- Each section is one question and its answer; the portrait turns as they scroll past. -->
+        <div class="talk__log">
+          <section class="qa" id="who" data-turn="who" aria-labelledby="who-q">
+            <h2 class="qa__q" id="who-q">Who am I?</h2>
+            <div class="qa__a"><p class="qa__say" data-text="intro">I work with data, think in design, and find joy in creating things. This is a little corner of the internet where all those worlds coexist.</p></div>
+          </section>
+
+          <section class="qa" id="story" data-turn="story" aria-labelledby="story-q" data-sample>
+            <h2 class="qa__q" id="story-q">What’s my story?</h2>
+            <div class="qa__a" data-bio><p class="qa__say">Your story goes here: where you’re from, what you studied, and what led you to both data and design.</p><p class="qa__say">Share only what you’re comfortable having online.</p></div>
+          </section>
+
+          <section class="qa" id="timeline" data-turn="timeline" aria-labelledby="timeline-q" data-sample>
+            <h2 class="qa__q" id="timeline-q">How did I get here?</h2>
+            <div class="qa__a"><ol class="path" data-path>
+              <li><p class="path__when">Year</p><div><h3>Sample milestone</h3><p>One sentence about it.</p></div></li>
+              <li><p class="path__when">Year</p><div><h3>Sample milestone</h3><p>One sentence about it.</p></div></li>
+              <li><p class="path__when">Year</p><div><h3>Sample milestone</h3><p>One sentence about it.</p></div></li>
+            </ol></div>
+          </section>
+
+          <section class="qa" id="love" data-turn="love" aria-labelledby="love-q" data-sample>
+            <h2 class="qa__q" id="love-q">What do I love?</h2>
+            <div class="qa__a"><p class="qa__say qa__say--soft" data-loves>One thing you love, another, one more and everything in between.</p></div>
+          </section>
+
+          <section class="qa" id="between" data-turn="between" aria-labelledby="between-q">
+            <h2 class="qa__q" id="between-q">Am I an analyst or a designer?</h2>
+            <div class="qa__a">
+              <div class="tug" data-tug><span aria-hidden="true">Data</span><input type="range" min="-50" max="50" value="0" aria-label="Data on the left, design on the right"><span aria-hidden="true">Design</span></div>
+              <p class="tug__out" aria-live="polite" data-out>Pull it one way.</p>
+              <ul class="worlds"><li><a href="../work/index.html#data">Data <span>See Work ↗</span></a></li><li><a href="../work/index.html#uiux">Design <span>See Work ↗</span></a></li><li><a href="../studio/index.html">Art <span>See Studio ↗</span></a></li><li><a href="../socials/index.html">Life <span>See Socials ↗</span></a></li></ul>
+            </div>
+          </section>
+
+          <section class="qa" id="mind" data-turn="mind" aria-labelledby="mind-q">
+            <h2 class="qa__q" id="mind-q">What’s on my mind?</h2>
+            <div class="qa__a">
+              <p class="qa__say">It’s in my journal, still being written.</p>
+              <p><a class="notebook" data-theme="journal" href="../journal/index.html"><span class="notebook__cover"><span>In between thoughts and words.</span></span><span class="notebook__open">Open my journal ↗</span></a></p>
+            </div>
+          </section>
+
+          <section class="qa" id="contact" data-turn="contact" aria-labelledby="contact-q">
+            <h2 class="qa__q" id="contact-q">How can you reach me?</h2>
+            <div class="qa__a">
+              <p class="qa__say">Let’s meet in between.</p>
+              <p>Questions, collaborations and hellos are all welcome.</p>
+              <p class="reach"><a class="pib-btn pib-btn--primary" href="#contact" data-contact data-mail hidden>Write to me</a> <span data-links></span></p>
+              <p class="qa__note" data-mail-note data-sample>Your email button appears here once you add your address.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="pib-page foot">
+    <p class="foot__pillars pib-eyebrow"><span>Data · Design · Art · Life</span></p>
+    <div class="foot__base">
+      <a href="../index.html" aria-label="PRINSA in between, home"><img src="../brand/prinsa-lockup.png" alt="" width="1065" height="222"></a>
+      <ul class="pib-footer__links" data-profiles></ul>
+      <p class="pib-caption">© 2026 PRINSA in between</p>
+    </div>
+  </footer>
+  <script src="../js/site.js" data-root="../"></script>
+  <script src="../js/about.js"></script>
+</body>
+</html>

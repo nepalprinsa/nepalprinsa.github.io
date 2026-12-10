@@ -1,0 +1,92 @@
+/* Shared by every section: the top bar, the opening, the words that light up, the pictures that grow. */
+[data-theme="studio"]{--deep:#793D48;--deep-2:#8C4F5A;--pale:#F1E3E2}
+[data-theme="journal"]{--deep:#414B34;--deep-2:#55614A;--pale:#E9EBDD}
+[data-theme="socials"]{--deep:#44364F;--deep-2:#584866;--pale:#EDE7F1}
+[data-theme="about"]{--deep:#594235;--deep-2:#6E5546;--pale:#EDE0D1}
+.deep{--background:var(--deep);--surface:var(--deep-2);--text:var(--pale);--muted:var(--pale);--border:color-mix(in srgb,var(--pale) 45%,var(--deep));background:var(--deep);color:var(--pale)}
+
+/* bar that stays at the top with the filters */
+html:has(.bar){scroll-padding-top:65px}
+.bar{position:sticky;top:0;z-index:4;background:var(--background);border-bottom:1px solid var(--border)}
+.bar__in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.bar__title{margin:0;font:500 28px/1 var(--font-display)}
+.bar__chips{display:flex;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.bar__chips .pib-chip{white-space:nowrap}
+
+/* opening */
+.hero{display:grid;place-content:center;min-height:76vh;min-height:76svh;text-align:center}
+.hero__title{margin:0;font:500 clamp(56px,12.4vw,212px)/.9 var(--font-display);letter-spacing:-.02em}
+.hero__title span{display:block}
+.say{display:grid;gap:40px;justify-items:center;padding-block:8vh 22vh;text-align:center}
+.say:not(:has(p,a:not([hidden]))){display:none}
+.say p{max-width:22em;margin:0 auto;font:500 clamp(30px,4vw,60px)/1.15 var(--font-display);text-wrap:balance}
+.bar__links{display:flex;gap:clamp(16px,2.4vw,32px);margin:0;padding:0;list-style:none}
+.bar__links a{display:flex;align-items:center;min-height:44px;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:6px}
+.bar__links a:hover{text-decoration-color:currentColor}
+
+/* a big centered moment: kind, title, one line, one button */
+.moment{display:grid;gap:24px;justify-items:center;padding:clamp(112px,20vh,220px) 20px clamp(56px,9vh,96px);text-align:center}
+.moment>*{margin:0}
+.moment__kind{font-size:18px}
+.moment__title{max-width:9em;font:500 clamp(60px,11vw,184px)/.9 var(--font-display);letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.moment__title a{text-decoration:none}
+.moment__line{max-width:28em;font-size:clamp(18px,1.6vw,23px);line-height:1.5}
+.moment--alone{padding-bottom:clamp(112px,20vh,220px)}
+
+/* a picture that grows to fill the screen */
+.grow{--h:min(100vh,110vw)}
+@supports(height:1svh){.grow{--h:min(100svh,110vw)}}
+.grow__pic{position:relative;display:block;height:var(--h);overflow:hidden;color:inherit;text-decoration:none}
+.grow__img,.grow__pic .photo{display:block;width:100%;height:100%;object-fit:cover}
+.grow__img.ph{display:grid;place-content:center;font-size:14px}
+.deep .ph{background:color-mix(in srgb,var(--pale) 70%,var(--deep));color:var(--deep)}
+
+/* section headings and long rows */
+.part{padding-block:clamp(88px,11vw,168px);scroll-margin-top:64px}
+.part__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(40px,5vw,72px)}
+.part__title{margin:0;font:500 clamp(48px,6.4vw,104px)/.95 var(--font-display);letter-spacing:-.015em}
+.rows{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--border)}
+.rows__row{display:grid;grid-template-columns:minmax(96px,180px) minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;min-height:44px;padding-block:24px;border-top:1px solid var(--border);color:inherit;text-decoration:none}
+.rows__row>*{margin:0}
+.rows__big{font:500 clamp(30px,3.6vw,56px)/1.02 var(--font-display);overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.14em;transition:text-decoration-color var(--motion-link)}
+a.rows__row:hover .rows__big{text-decoration-color:currentColor}
+.rows__small{font-size:14px}
+@media(max-width:700px){.rows__row{grid-template-columns:1fr auto}.rows__big{grid-column:1/-1;grid-row:1}}
+.ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:32px 96px}
+
+@media(prefers-reduced-motion:no-preference){
+  .hero__title span{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero__title span+span{animation-delay:.14s}
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}}
+  @supports(animation-timeline:view()){
+    .hero__title{animation:leave linear both;animation-timeline:scroll();animation-range:0 70vh}
+    @keyframes leave{to{opacity:0;transform:scale(.82)}}
+    .say p{view-timeline:--say}
+    .say p span{animation:light linear both;animation-timeline:--say;animation-range:cover var(--from,20%) cover var(--to,30%)}
+    @keyframes light{from{opacity:.22}}
+    @keyframes arrive{from{opacity:0;transform:translateY(56px)}}
+    @keyframes grow{from{clip-path:inset(0 18% 26% 18%)}to{clip-path:inset(0)}}
+    @keyframes settle{from{transform:scale(1.18)}}
+    @keyframes swell{from{transform:scale(.72)}}
+    .moment>*,.part__title{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+    .grow{height:calc(var(--h) + 100vh);height:calc(var(--h) + 100svh);view-timeline:--run}
+    .grow__pic{position:sticky;top:calc((100vh - var(--h))/2);top:calc((100svh - var(--h))/2);animation:grow linear both;animation-timeline:--run;animation-range:entry 20% contain 45%}
+    .grow__img,.grow__pic .photo{animation:settle linear both;animation-timeline:--run;animation-range:entry 20% contain 45%}
+    .grow--moon .grow__pic{animation-name:moonrise}
+    @keyframes moonrise{from{clip-path:circle(15vmin at 50% 22vmin)}to{clip-path:circle(76% at 50% 50%)}}
+    @keyframes drift{from{transform:translateY(var(--d,32px))}to{transform:translateY(calc(var(--d,32px)*-1))}}
+  }
+}
+@media(max-width:700px){
+  .bar:has(fieldset:not([hidden])) .bar__title{display:none}
+  .bar__chips .pib-chip{padding-inline:12px;font-size:15px}
+  .hero{min-height:62vh;min-height:62svh}
+  .hero__title{font-size:clamp(52px,16.5vw,110px)}
+  .bar__chips{margin-inline:-20px;padding:6px 20px;overflow-x:auto;scrollbar-width:none}
+}
+@media(max-width:350px){.bar__chips .pib-chip{padding-inline:8px;font-size:14px}}
+
+/* image viewer: fit the whole picture */
+html:has(.pib-lightbox[open]){overflow:hidden}
+.pib-lightbox__stage{position:relative}
+.pib-lightbox__stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}

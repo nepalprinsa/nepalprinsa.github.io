@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- data-draft shows labeled placeholders. Remove it before launch and unfilled sections disappear. -->
+<html lang="en" data-theme="studio" data-draft>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio · PRINSA in between</title>
+  <meta name="description" content="In between ideas and creation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="../brand/prinsa-monogram.png">
+  <link rel="stylesheet" href="../tokens/theme.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/studio.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast pib-page">
+    <div class="mast__top">
+      <a class="mast__logo" href="../index.html" aria-label="PRINSA in between, home"><img src="../brand/prinsa-lockup.png" alt="" width="1065" height="222"></a>
+      <button class="pib-btn pib-btn--outline mast__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+    <nav class="mast__nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../work/index.html">Work</a></li>
+        <li><a href="../studio/index.html" aria-current="page">Studio</a></li>
+        <li><a href="../socials/index.html">Socials</a></li>
+        <li><a href="../about/index.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="table" data-table aria-labelledby="title">
+      <h1 class="table__title" id="title"><span>In between</span> <span>ideas and creation.</span></h1>
+
+      <div class="table__top pib-page">
+        <fieldset class="table__chips" data-filters><legend class="pib-sr">Show</legend>
+          <button class="pib-chip" type="button" aria-pressed="true" data-filter="all">All</button>
+          <button class="pib-chip" type="button" aria-pressed="false" data-filter="interior-design">Interior design</button>
+          <button class="pib-chip" type="button" aria-pressed="false" data-filter="photography">Photography</button>
+          <button class="pib-chip" type="button" aria-pressed="false" data-filter="handmade">Handmade</button>
+        </fieldset>
+        <button class="pib-btn pib-btn--primary table__lights" type="button" data-lights hidden>Turn off the lights</button>
+      </div>
+
+      <ul class="pieces" data-pieces aria-label="On the table"></ul>
+      <p class="table__none" data-none hidden>The table is clear for now. Come back soon.</p>
+
+      <div class="table__foot pib-page">
+        <p id="hint">Pick anything up<span class="table__drag">, or drag it somewhere else</span>.</p>
+        <p class="pib-sr" id="keys">Arrow keys move it around the table.</p>
+        <button class="pib-btn" type="button" data-mix>Mix it up</button>
+      </div>
+
+      <div class="night" data-nightfall inert>
+        <div class="night__moon" data-moon></div>
+        <div class="night__words">
+          <p>The lights are off. The moon is up.</p>
+          <h2 class="night__title" data-f="title">Letters to the Moon</h2>
+          <p data-f="summary">One sentence on what these letters are.</p>
+          <a class="pib-btn pib-btn--primary" href="collection.html" data-f="link">Open the collection</a>
+        </div>
+      </div>
+      <p class="pib-sr" role="status" data-count></p>
+    </section>
+
+    <dialog class="hand" data-hand aria-labelledby="hand-title">
+      <div class="hand__bar"><p data-h="where"></p><button class="pib-btn" type="button" data-h="close">Put it back</button></div>
+      <div class="hand__stage"><div class="card" data-h="card"><div class="card__turn">
+        <div class="card__front" data-h="front"></div>
+        <div class="card__back" data-h="back"><p data-h="meta"></p><h2 id="hand-title" data-h="title"></h2><p class="card__note" data-h="note"></p></div>
+      </div></div></div>
+      <div class="hand__foot">
+        <button class="pib-btn" type="button" data-h="prev">Back</button>
+        <button class="pib-btn" type="button" aria-pressed="false" data-h="turn">Turn it over</button>
+        <a class="pib-btn pib-btn--primary" data-h="link" href="collection.html">See the collection</a>
+        <button class="pib-btn" type="button" data-h="next">Next</button>
+      </div>
+    </dialog>
+  </main>
+  <footer class="pib-page foot">
+    <p class="foot__pillars pib-eyebrow"><span>Data · Design · Art · Life</span></p>
+    <div class="foot__base">
+      <a href="../index.html" aria-label="PRINSA in between, home"><img src="../brand/prinsa-lockup.png" alt="" width="1065" height="222"></a>
+      <ul class="pib-footer__links" data-profiles></ul>
+      <p class="pib-caption">© 2026 PRINSA in between</p>
+    </div>
+  </footer>
+  <script src="../js/site.js" data-root="../"></script>
+  <script src="../js/studio.js"></script>
+</body>
+</html>

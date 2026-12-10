@@ -1,0 +1,72 @@
+/* Journal: a small book with pages that turn, and one essay. */
+.desk{display:grid;justify-items:center;gap:24px;padding-block:8px 40px;overflow:hidden}
+.tome{--h:max(440px,min(calc(100vh - 262px),calc((100vw - 96px)/2*1.32)));position:relative;width:calc(var(--h)/1.32*2);height:var(--h);perspective:2600px;transform:translateX(calc(var(--shift,-1)*25%));transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.tome--one{--w:min(calc(100vw - 48px),calc((100vh - 250px)/1.36));width:var(--w);height:calc(var(--w)*1.36)}
+.tome>.page{left:50%;width:50%;height:100%}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.tome--one .leaf{left:0;width:100%}
+.leaf.is-turned{transform:rotateY(-180deg)}
+.tome--one .leaf.is-turned{pointer-events:none}
+.is-quick,.is-quick *{transition:none!important}
+.leaf__side{position:absolute;inset:0;container-type:inline-size;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--border)}
+.leaf__side--back{transform:rotateY(180deg)}
+/* the page under your thumb */
+.leaf__side::after{content:"";position:absolute;right:-1px;bottom:-1px;width:36px;height:36px;background:linear-gradient(135deg,var(--border) 50%,var(--background) 50%);transition:width .2s,height .2s}
+.leaf__side--back::after{right:auto;left:-1px;background:linear-gradient(225deg,var(--border) 50%,var(--background) 50%)}
+.leaf__side:has(.page--cover,.page--back)::after{display:none}
+.leaf__side:has(.page--cover,.page--back){border-color:var(--deep);background:var(--deep)}
+@media(hover:hover){.leaf__side:hover::after{width:56px;height:56px}}
+
+.page{position:absolute;inset:0;display:flex;flex-direction:column;gap:4cqi;padding:9cqi 9cqi 15cqi;overflow:hidden;color:var(--text)}
+.page>*{margin:0}
+.page__small{font-size:14px}
+.page__title{font:500 clamp(34px,12cqi,76px)/.95 var(--font-display);letter-spacing:-.01em;overflow-wrap:anywhere;text-wrap:balance}
+.page__title:focus{outline:none}
+.page__title a{text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.12em}
+.page__title a:hover{text-decoration-color:currentColor}
+.page__lines{font:400 clamp(21px,5.4cqi,32px)/1.32 var(--font-display);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+.page__lines::first-letter{float:left;margin:.07em .09em 0 0;font-size:3.1em;line-height:.74}
+.page .pib-btn--text{align-self:flex-start;margin-top:auto}
+.page__n{position:absolute;left:0;right:0;bottom:4cqi;margin:0;text-align:center;font-size:13px}
+.page--cover,.page--back{justify-content:space-between;background:var(--deep);color:var(--pale);padding:9cqi 9cqi 9cqi 15cqi;border-left:5cqi solid #333B28;cursor:pointer}
+.page--cover h1{margin:auto 0;font:500 clamp(48px,18cqi,112px)/.88 var(--font-display);letter-spacing:-.02em}
+.page--back{align-items:center;justify-content:center;border-left:0;border-right:5cqi solid #333B28;padding:9cqi}
+.page--back p{font:italic 400 22px/1 var(--font-display)}
+.page--blank{background:repeating-linear-gradient(transparent 0 39px,var(--border) 39px 40px) 0 64px/100% calc(100% - 150px) no-repeat}
+.page--end{justify-content:center}
+.page--end .pib-btn--text{margin-top:0}
+.inside{display:grid;margin-top:2cqi;padding:0;list-style:none}
+.inside button{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:10px 0;border:0;border-bottom:1px solid var(--border);background:none;color:inherit;font:400 clamp(20px,5.4cqi,30px)/1.15 var(--font-display);text-align:left;cursor:pointer}
+.inside button span:first-child{overflow-wrap:anywhere}
+.inside button:hover span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.things{display:grid;gap:4cqi;padding:0;list-style:none}
+.thing{display:grid;grid-template-columns:16cqi minmax(0,1fr);gap:5cqi;align-items:center}
+.thing h3,.thing p{margin:0}
+.thing h3{font:500 clamp(22px,5.4cqi,32px)/1.05 var(--font-display);overflow-wrap:anywhere}
+.thing h3 a{text-decoration-thickness:1px;text-underline-offset:4px}
+.thing p{font-size:14px}
+.thing .thing__note{margin-top:4px;font:italic 400 18px/1.2 var(--font-display)}
+.thing__pic{position:relative;display:block;aspect-ratio:2/3;overflow:hidden;background:var(--deep)}
+.thing:nth-child(2) .thing__pic{background:var(--border)}
+.thing:nth-child(3) .thing__pic{background:var(--accent)}
+.thing__pic--round{aspect-ratio:1;border-radius:999px}
+.thing__pic--round::after{content:"";position:absolute;inset:38%;border-radius:999px;background:var(--surface)}
+.desk__foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;width:min(100%,640px);padding-inline:20px}
+.desk__foot p{margin:0;min-width:9em;text-align:center;font-size:14px}
+.desk__foot button:last-child{justify-self:end;white-space:nowrap}
+.desk__foot button:first-child{justify-self:start}
+@media(max-width:820px){.desk__foot p{min-width:0}.desk__foot .pib-btn{padding-inline:12px}}
+/* long titles and notes never run off the page */
+.page__title,.thing h3,.thing .thing__note{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.page__title{-webkit-line-clamp:4;line-height:1.05;flex:none}
+.thing h3,.thing .thing__note{-webkit-line-clamp:2}
+.page__lines,.inside,.things{min-height:0}
+.inside,.things{overflow-y:auto}
+
+.essay{max-width:720px;margin-inline:auto;font-size:19px;line-height:1.75}
+.essay p{margin:0 0 1.4em}
+.essay>p:first-child::first-letter{float:left;margin:.06em .1em 0 0;font:500 5.1em/.74 var(--font-display)}
+.essay h2{margin:1.8em 0 .5em;font:500 clamp(32px,3.4vw,44px)/1.05 var(--font-display)}
+.essay blockquote{margin:1.6em 0;font:italic 400 clamp(28px,3vw,40px)/1.2 var(--font-display)}
+.essay__title{max-width:11em;font-size:clamp(52px,8.6vw,140px)}
+@media(max-width:700px){.essay{font-size:18px}}

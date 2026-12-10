@@ -1,0 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap");
+:root{--display:"Cormorant Garamond",Georgia,serif;--body:"DM Sans",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;--space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;--space-48:48px;--space-64:64px;--space-96:96px;--space-128:128px;}
+ :root,[data-theme="home"]{--background:#F5F1E8;--surface:#FFFCF7;--text:#292923;--muted:#666459;--border:#C7BFB0;--accent:#B6A38B;}
+[data-theme="work"]{--background:#E8EDF3;--surface:#F5F8FC;--text:#263C60;--muted:#344B72;--border:#AABBD0;--accent:#879CB7;}
+[data-theme="studio"]{--background:#F1E3E2;--surface:#FCF5F4;--text:#793D48;--muted:#793D48;--border:#C2959D;--accent:#A66E77;}
+[data-theme="journal"]{--background:#E9EBDD;--surface:#F6F7EF;--text:#414B34;--muted:#414B34;--border:#A5AE93;--accent:#7D846B;}
+[data-theme="socials"]{--background:#EDE7F1;--surface:#F9F5FC;--text:#44364F;--muted:#65566F;--border:#B8A5C5;--accent:#857094;}
+[data-theme="about"]{--background:#EDE0D1;--surface:#FAF3EB;--text:#594235;--muted:#594235;--border:#C5A78E;--accent:#99775E;}
